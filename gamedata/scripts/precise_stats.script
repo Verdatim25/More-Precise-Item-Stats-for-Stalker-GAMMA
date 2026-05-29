@@ -1,0 +1,20 @@
+-- verdatim bleh
+
+local math_ceil = function(num)
+	num = num * 100
+	num = math.ceil(num)
+	num = num / 100
+	return num
+end
+
+local math_floor = function(num)
+	num = num * 100
+	num = math.floor(num)
+	num = num / 100
+	return num
+end
+
+if utils_ui then
+	utils_ui.math = {["abs"] = math.abs, ["ceil"] = math_ceil, ["floor"] = math_floor}
+end
+
