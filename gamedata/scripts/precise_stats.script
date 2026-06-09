@@ -1,17 +1,16 @@
 -- verdatim bleh
 
+local significant_digits = 2 -- show at least this many significant digits (rounding may still eat some)
+local max_precision = 6 -- max digits after the decimal point
+max_precision = max_precision - significant_digits
 local math_ceil = function(num)
-	num = num * 100
-	num = math.ceil(num)
-	num = num / 100
-	return num
+	local k = math.max(10 ^ -math.ceil(math.max(math.log10(math.abs(num)), -max_precision) - significant_digits), 1)
+	return math.ceil(num * k) / k
 end
 
 local math_floor = function(num)
-	num = num * 100
-	num = math.floor(num)
-	num = num / 100
-	return num
+	local k = math.max(10 ^ -math.ceil(math.max(math.log10(math.abs(num)), -max_precision) - significant_digits), 1)
+	return math.floor(num * k) / k
 end
 
 if utils_ui then
