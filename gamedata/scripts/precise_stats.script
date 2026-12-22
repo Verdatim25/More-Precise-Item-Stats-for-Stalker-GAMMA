@@ -13,7 +13,8 @@ local math_floor = function(num)
 	return math.floor(num * k) / k
 end
 
+-- metatables are soooooo cool. thanks to oatmealine on github for their lua metatable cheatsheet
+local proxy = setmetatable({["ceil"] = math_ceil, ["floor"] = math_floor}, {__index = math})
 if utils_ui then
-	utils_ui.math = {["abs"] = math.abs, ["ceil"] = math_ceil, ["floor"] = math_floor}
+	utils_ui.math = proxy
 end
-
